@@ -1,0 +1,672 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Registration Form</title>#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{# #}
+{#</head>#}
+{#<body>#}
+{#  <div class="container">#}
+{#    <h2 class="mb-4">Hospital Signup</h2>#}
+{#    <form action="/myapp/hospitalsignup_post/" method="post" enctype="multipart/form-data">#}
+{#        {% csrf_token %}#}
+{#      <div class="row mb-3">#}
+{#        <label for="name" class="col-sm-4 ">Full Name</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" name="name" class="form-control" id="name" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="latitude" class="col-sm-4 ">Latitude</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" name="latitude"  class="form-control" id="dob" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="longitude" class="col-sm-4 ">Longitude</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" name="longitude" class="form-control" id="email" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="email" class="col-sm-4 ">Email address</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="email" name="email" class="form-control" id="email" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="phone" class="col-sm-4 ">contact num</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="tel" name="mobile_no" pattern="[0-9]{10}" class="form-control" id="phone" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="place" class="col-sm-4 ">Place</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" name="place" class="form-control" id="place" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="city" class="col-sm-4 ">City</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" name="city" class="form-control" id="city" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="state" class="col-sm-4 ">Pincode</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" name="pincode" class="form-control" id="state" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="photo" class="col-sm-4 ">Upload Photo</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="file" name="photo" class="form-control" id="photo" accept="image/*" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="password" class="col-sm-4 ">Password</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="password" name="password" class="form-control" id="password" minlength="6" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <div class="offset-sm-4 col-sm-8">#}
+{#          <button type="submit" name="register" class="btn btn-primary">Register</button>#}
+{#        </div>#}
+{#      </div>#}
+{#    </form>#}
+{#  </div>#}
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Signup</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #0a0005;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    /* Background */
+    .bg-scene { position: fixed; inset: 0; z-index: 0; }
+    .bg-gradient {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 40%, #3d0015 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 20%, #1a000a 0%, transparent 50%),
+        radial-gradient(ellipse at 65% 85%, #2d000f 0%, transparent 50%),
+        #050002;
+    }
+    .grid-lines {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(180,0,40,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180,0,40,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridShift 20s linear infinite;
+      transform: perspective(600px) rotateX(30deg) scaleY(1.5);
+      transform-origin: bottom;
+    }
+    @keyframes gridShift { 100% { background-position: 60px 60px; } }
+
+    .orb { position: absolute; border-radius: 50%; filter: blur(80px); animation: orbPulse ease-in-out infinite; }
+    .orb-1 { width:400px; height:400px; background:rgba(180,0,30,0.2);  left:-100px; top:-100px; animation-duration:8s; }
+    .orb-2 { width:300px; height:300px; background:rgba(220,20,60,0.15); right:-50px; bottom:-50px; animation-duration:11s; animation-delay:-3s; }
+    .orb-3 { width:200px; height:200px; background:rgba(255,50,80,0.1);  left:40%; top:50%; animation-duration:6s; animation-delay:-1s; }
+    @keyframes orbPulse { 0%,100%{transform:scale(1);opacity:.8;} 50%{transform:scale(1.15);opacity:1;} }
+
+    .drop {
+      position: absolute;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle at 35% 35%, rgba(255,80,80,0.35), rgba(180,0,30,0.15));
+      border: 1px solid rgba(220,50,50,0.2);
+      filter: blur(0.5px);
+      animation: floatDrop linear infinite;
+    }
+    .drop:nth-child(1) { width:60px; height:80px; left:8%;  top:15%; animation-duration:14s; }
+    .drop:nth-child(2) { width:35px; height:48px; left:78%; top:8%;  animation-duration:18s; animation-delay:-4s; opacity:.5; }
+    .drop:nth-child(3) { width:80px; height:107px;left:88%; top:60%; animation-duration:22s; animation-delay:-8s; opacity:.4; }
+    .drop:nth-child(4) { width:25px; height:33px; left:42%; top:82%; animation-duration:16s; animation-delay:-2s; opacity:.6; }
+    .drop:nth-child(5) { width:50px; height:67px; left:3%;  top:68%; animation-duration:20s; animation-delay:-10s;opacity:.5; }
+    @keyframes floatDrop {
+      0%   { transform: translateY(0) rotateZ(0deg) rotateY(0deg); }
+      25%  { transform: translateY(-30px) rotateZ(5deg) rotateY(20deg); }
+      50%  { transform: translateY(-15px) rotateZ(-3deg) rotateY(-10deg); }
+      75%  { transform: translateY(-40px) rotateZ(8deg) rotateY(30deg); }
+      100% { transform: translateY(0) rotateZ(0deg) rotateY(0deg); }
+    }
+
+    /* Card */
+    .container { position: relative; z-index: 10; }
+
+    .glass-card {
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255,120,120,0.15);
+      border-radius: 24px;
+      padding: 48px 44px;
+      box-shadow:
+        0 8px 32px rgba(0,0,0,0.6),
+        0 0 0 1px rgba(255,255,255,0.05) inset,
+        0 1px 0 rgba(255,180,180,0.1) inset;
+      animation: cardEntrance 1s cubic-bezier(0.23,1,0.32,1) forwards;
+      transition: transform 0.1s ease-out;
+      will-change: transform;
+    }
+    @keyframes cardEntrance {
+      from { opacity:0; transform: translateY(40px) rotateX(8deg) scale(0.95); }
+      to   { opacity:1; transform: translateY(0) rotateX(0deg) scale(1); }
+    }
+
+    /* Brand */
+    .brand-area { text-align: center; margin-bottom: 32px; }
+    .heartbeat-icon { display: inline-block; margin-bottom: 12px; }
+    .heartbeat-icon svg { width:50px; height:50px; filter:drop-shadow(0 0 12px rgba(255,50,50,0.7)); animation:heartPulse 1.4s ease-in-out infinite; }
+    @keyframes heartPulse {
+      0%,100%{transform:scale(1); filter:drop-shadow(0 0 10px rgba(255,50,50,0.6));}
+      14%{transform:scale(1.15); filter:drop-shadow(0 0 20px rgba(255,50,50,0.9));}
+      28%{transform:scale(1);}
+      42%{transform:scale(1.1); filter:drop-shadow(0 0 16px rgba(255,50,50,0.8));}
+      70%{transform:scale(1);}
+    }
+    .brand-title { font-family:'Cormorant Garamond',serif; font-size:1.9rem; font-weight:300; color:#fff; letter-spacing:4px; text-transform:uppercase; }
+    .brand-sub   { font-size:0.6rem; letter-spacing:3px; color:rgba(255,120,120,0.7); text-transform:uppercase; margin-top:4px; }
+
+    /* Page heading */
+    .page-title {
+      font-family:'Cormorant Garamond',serif;
+      font-weight:300;
+      font-size:1.05rem;
+      letter-spacing:3px;
+      text-transform:uppercase;
+      color:rgba(255,255,255,0.8);
+      text-align:center;
+      margin-bottom:28px;
+    }
+
+    /* Section dividers */
+    .section-label {
+      font-size:0.58rem;
+      letter-spacing:3px;
+      text-transform:uppercase;
+      color:rgba(255,100,100,0.6);
+      margin-bottom:14px;
+      margin-top:24px;
+      padding-bottom:6px;
+      border-bottom:1px solid rgba(255,100,100,0.12);
+    }
+
+    /* Form labels */
+    .form-label, .col-form-label {
+      font-size:0.62rem !important;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      color:rgba(255,160,160,0.7) !important;
+      padding-top:10px !important;
+    }
+
+    /* Inputs */
+    .form-control {
+      background: rgba(255,255,255,0.05) !important;
+      border: 1px solid rgba(255,100,100,0.2) !important;
+      border-radius: 10px !important;
+      color: #fff !important;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.83rem;
+      padding: 11px 14px !important;
+      height: auto !important;
+      transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+    .form-control::placeholder { color: rgba(255,255,255,0.22) !important; }
+    .form-control:focus {
+      background: rgba(255,255,255,0.08) !important;
+      border-color: rgba(255,80,80,0.6) !important;
+      box-shadow: 0 0 0 3px rgba(220,20,60,0.15), 0 0 20px rgba(220,20,60,0.08) !important;
+      outline: none;
+    }
+
+    /* File input */
+    .form-control[type="file"] { padding: 8px 14px !important; cursor:pointer; }
+    .form-control[type="file"]::-webkit-file-upload-button {
+      background: rgba(180,0,30,0.5);
+      border: 1px solid rgba(255,100,100,0.3);
+      border-radius: 6px;
+      color: rgba(255,180,180,0.9);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 1.5px;
+      padding: 4px 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .form-control[type="file"]::-webkit-file-upload-button:hover {
+      background: rgba(220,0,40,0.6);
+    }
+
+    /* Coordinate row */
+    .coord-group { display:flex; gap:12px; }
+    .coord-group > div { flex:1; }
+
+    /* Password strength */
+    .strength-bar { display:flex; gap:4px; margin-top:7px; }
+    .strength-seg { height:3px; border-radius:2px; flex:1; background:rgba(255,255,255,0.1); transition:background 0.3s; }
+
+    /* Submit button */
+    .btn-primary {
+      background: linear-gradient(135deg, #c0002a, #8b0000) !important;
+      border: none !important;
+      border-radius: 10px !important;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 13px !important;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.3s;
+      box-shadow: 0 4px 20px rgba(180,0,30,0.5);
+      width:100%;
+      color:#fff !important;
+    }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(220,0,40,0.6) !important; }
+    .btn-primary:active { transform:translateY(0); }
+    .btn-primary::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,0.12),transparent); opacity:0; transition:opacity 0.3s; }
+    .btn-primary:hover::before { opacity:1; }
+
+    .ripple { position:absolute; border-radius:50%; background:rgba(255,255,255,0.3); transform:scale(0); animation:rippleAnim 0.6s linear; pointer-events:none; }
+    @keyframes rippleAnim { to { transform:scale(4); opacity:0; } }
+
+    /* Divider & link */
+    .divider { border-top:1px solid rgba(255,100,100,0.12); margin:24px 0 16px; }
+    .login-link { text-align:center; font-size:0.7rem; color:rgba(255,160,160,0.6); }
+    .login-link a { color:rgba(255,120,120,0.85) !important; letter-spacing:1px; transition:color 0.2s; }
+    .login-link a:hover { color:#ff6060 !important; text-decoration:none !important; }
+
+    /* Progress dots */
+    .step-dots { display:flex; justify-content:center; gap:8px; margin-bottom:28px; }
+    .step-dot {
+      width:6px; height:6px; border-radius:50%;
+      background:rgba(255,100,100,0.25);
+      transition:all 0.4s;
+    }
+    .step-dot.active { background:#dc143c; box-shadow:0 0 8px rgba(220,20,60,0.7); width:22px; border-radius:3px; }
+
+    @media(max-width:576px) {
+      .glass-card { padding: 36px 24px; }
+      .coord-group { flex-direction:column; gap:0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-scene">
+    <div class="bg-gradient"></div>
+    <div class="grid-lines"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="drop"></div>
+    <div class="drop"></div>
+    <div class="drop"></div>
+    <div class="drop"></div>
+    <div class="drop"></div>
+  </div>
+
+  <div class="container" style="max-width:680px;">
+    <div class="glass-card" id="glassCard">
+
+      <!-- Brand -->
+      <div class="brand-area">
+        <div class="heartbeat-icon">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 80 C50 80 15 55 15 32 C15 21 24 13 35 13 C42 13 48 17 50 22 C52 17 58 13 65 13 C76 13 85 21 85 32 C85 55 50 80 50 80Z"
+              fill="url(#hgrad2)" stroke="rgba(255,80,80,0.6)" stroke-width="1"/>
+            <polyline points="20,48 30,48 36,35 42,62 48,42 54,55 60,48 80,48"
+              stroke="rgba(255,255,255,0.9)" stroke-width="2.5" fill="none"
+              stroke-linecap="round" stroke-linejoin="round"
+              stroke-dasharray="80" stroke-dashoffset="80">
+              <animate attributeName="stroke-dashoffset" values="80;0;0;80" dur="1.4s" repeatCount="indefinite" keyTimes="0;0.4;0.7;1"/>
+            </polyline>
+            <defs>
+              <linearGradient id="hgrad2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff3a3a"/>
+                <stop offset="100%" stop-color="#8b0000"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-title">LifeShare</div>
+        <div class="brand-sub">Blood Donation Portal</div>
+      </div>
+
+      <!-- Step dots -->
+      <div class="step-dots">
+        <div class="step-dot active" id="dot1"></div>
+        <div class="step-dot" id="dot2"></div>
+        <div class="step-dot" id="dot3"></div>
+      </div>
+
+      <div class="page-title">Hospital Registration</div>
+
+      <form action="/myapp/hospitalsignup_post/" method="post" enctype="multipart/form-data" id="signupForm">
+        {% csrf_token %}
+
+        <!-- Section: Identity -->
+        <div class="section-label">Hospital Identity</div>
+
+        <div class="row mb-3">
+          <label for="name" class="col-sm-4 col-form-label">Full Name</label>
+          <div class="col-sm-8">
+            <input type="text" name="name" class="form-control" id="name" placeholder="Hospital full name" required>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label for="email" class="col-sm-4 col-form-label"> Email Address </label>
+          <div class="col-sm-8">
+            <input type="email" name="email" class="form-control" id="email" placeholder="official@hospital.com" required>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label for="phone" class="col-sm-4 col-form-label">Contact Number</label>
+          <div class="col-sm-8">
+            <input type="tel" name="mobile_no" pattern="[0-9]{10}" class="form-control" id="phone" placeholder="10-digit mobile number" required>
+          </div>
+        </div>
+
+        <!-- Section: Location -->
+        <div class="section-label">Location Details</div>
+
+        <div class="row mb-3">
+          <label for="place" class="col-sm-4 col-form-label">Place</label>
+          <div class="col-sm-8">
+            <input type="text" name="place" class="form-control" id="place" placeholder="Area / Locality" required>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label for="city" class="col-sm-4 col-form-label">City</label>
+          <div class="col-sm-8">
+            <input type="text" name="city" class="form-control" id="city" placeholder="City name" required>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label for="pincode" class="col-sm-4 col-form-label">Pincode</label>
+          <div class="col-sm-8">
+            <input type="text" name="pincode" class="form-control" id="pincode" placeholder="6-digit pincode" required>
+          </div>
+        </div>
+
+        <!-- Coordinates side by side -->
+        <div class="row mb-3">
+          <label class="col-sm-4 col-form-label">Coordinates</label>
+          <div class="col-sm-8">
+            <div class="coord-group">
+              <div>
+                <input type="text" name="latitude" class="form-control" id="latitude" placeholder="Latitude" required>
+              </div>
+              <div>
+                <input type="text" name="longitude" class="form-control" id="longitude" placeholder="Longitude" required>
+              </div>
+            </div>
+            <small style="font-size:0.6rem;color:rgba(255,120,120,0.45);letter-spacing:1px;margin-top:5px;display:block;">
+              Use Google Maps to find your coordinates
+            </small>
+              <div id="map" style="height:300px;border-radius:10px;margin-top:10px;"></div>
+          </div>
+        </div>
+          <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+var map = L.map('map').setView([11.2588, 75.7804], 13); // Default: Calicut
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+}).addTo(map);
+
+var marker;
+
+/* When user clicks map */
+map.on('click', function(e) {
+
+    var lat = e.latlng.lat;
+    var lng = e.latlng.lng;
+
+    if(marker){
+        map.removeLayer(marker);
+    }
+
+    marker = L.marker([lat, lng]).addTo(map);
+
+    document.getElementById("latitude").value = lat.toFixed(6);
+    document.getElementById("longitude").value = lng.toFixed(6);
+
+});
+
+</script>
+        <!-- Section: Account -->
+        <div class="section-label">Account Setup</div>
+
+        <div class="row mb-3">
+          <label for="photo" class="col-sm-4 col-form-label">Upload Photo</label>
+          <div class="col-sm-8">
+            <input type="file" name="photo" class="form-control" id="photo" accept="image/*" required>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label for="password" class="col-sm-4 col-form-label">Password</label>
+          <div class="col-sm-8">
+            <input type="password" name="password" class="form-control" id="password" minlength="6" placeholder="Min 6 characters" required>
+            <div class="strength-bar">
+              <div class="strength-seg" id="s1"></div>
+              <div class="strength-seg" id="s2"></div>
+              <div class="strength-seg" id="s3"></div>
+              <div class="strength-seg" id="s4"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="row mt-4">
+          <div class="offset-sm-4 col-sm-8">
+            <button type="submit" name="register" class="btn btn-primary" id="registerBtn">Register Hospital</button>
+          </div>
+        </div>
+
+      </form>
+
+      <div class="divider"></div>
+      <div class="login-link">Already registered? <a href="/myapp/login_get/">Sign In</a></div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // 3D tilt
+    const card = document.getElementById('glassCard');
+    document.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (e.clientX - cx) / (window.innerWidth / 2);
+      const dy = (e.clientY - cy) / (window.innerHeight / 2);
+      card.style.transform = `perspective(900px) rotateX(${-dy * 6}deg) rotateY(${dx * 6}deg) scale(1.005)`;
+    });
+    document.addEventListener('mouseleave', () => {
+      card.style.transition = 'transform 0.6s ease';
+      card.style.transform = 'perspective(900px) rotateX(0) rotateY(0) scale(1)';
+    });
+    document.addEventListener('mousemove', () => { card.style.transition = 'transform 0.08s ease-out'; });
+
+    // Ripple
+    document.getElementById('registerBtn').addEventListener('click', function(e) {
+      const ripple = document.createElement('span');
+      ripple.classList.add('ripple');
+      const size = Math.max(this.clientWidth, this.clientHeight);
+      const rect = this.getBoundingClientRect();
+      ripple.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px;`;
+      this.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 700);
+    });
+
+    // Password strength meter
+    const pwInput = document.getElementById('password');
+    const segs = [document.getElementById('s1'),document.getElementById('s2'),document.getElementById('s3'),document.getElementById('s4')];
+    const colors = ['#ff4444','#ff8800','#ffcc00','#00cc66'];
+    pwInput.addEventListener('input', () => {
+      const v = pwInput.value;
+      let score = 0;
+      if (v.length >= 6) score++;
+      if (v.length >= 10) score++;
+      if (/[A-Z]/.test(v) && /[0-9]/.test(v)) score++;
+      if (/[^A-Za-z0-9]/.test(v)) score++;
+      segs.forEach((s,i) => {
+        s.style.background = i < score ? colors[score-1] : 'rgba(255,255,255,0.1)';
+      });
+    });
+
+    // Step dots animation based on scroll / focus
+    const fields = document.querySelectorAll('.form-control');
+    const totalFields = fields.length;
+    fields.forEach((f, i) => {
+      f.addEventListener('focus', () => {
+        const progress = i / (totalFields - 1);
+        ['dot1','dot2','dot3'].forEach((id,di) => {
+          const dot = document.getElementById(id);
+          dot.classList.toggle('active', progress >= di / 2);
+        });
+      });
+    });
+  </script>
+  <script>
+
+document.getElementById("signupForm").addEventListener("submit", function(e){
+
+let name = document.getElementById("name").value.trim();
+let email = document.getElementById("email").value.trim();
+let phone = document.getElementById("phone").value.trim();
+let place = document.getElementById("place").value.trim();
+let city = document.getElementById("city").value.trim();
+let pincode = document.getElementById("pincode").value.trim();
+let latitude = document.getElementById("latitude").value.trim();
+let longitude = document.getElementById("longitude").value.trim();
+let password = document.getElementById("password").value;
+
+let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+let phonePattern = /^[0-9]{10}$/;
+let pinPattern = /^[0-9]{6}$/;
+let latPattern = /^-?([1-8]?\d(\.\d+)?|90(\.0+)?)$/;
+let longPattern = /^-?((1[0-7]\d)|([1-9]?\d))(\.\d+)?$/;
+
+/* NAME */
+if(name.length < 3){
+alert("Hospital name must contain at least 3 characters");
+e.preventDefault();
+return;
+}
+
+/* EMAIL */
+if(!emailPattern.test(email)){
+alert("Please enter a valid email address");
+e.preventDefault();
+return;
+}
+
+/* PHONE */
+if(!phonePattern.test(phone)){
+alert("Phone number must be 10 digits");
+e.preventDefault();
+return;
+}
+
+/* PLACE */
+if(place.length < 2){
+alert("Please enter a valid place");
+e.preventDefault();
+return;
+}
+
+/* CITY */
+if(city.length < 2){
+alert("Please enter a valid city");
+e.preventDefault();
+return;
+}
+
+/* PINCODE */
+if(!pinPattern.test(pincode)){
+alert("Pincode must be exactly 6 digits");
+e.preventDefault();
+return;
+}
+
+/* LATITUDE */
+if(!latPattern.test(latitude)){
+alert("Invalid latitude value");
+e.preventDefault();
+return;
+}
+
+/* LONGITUDE */
+if(!longPattern.test(longitude)){
+alert("Invalid longitude value");
+e.preventDefault();
+return;
+}
+
+/* PASSWORD */
+if(password.length < 6){
+alert("Password must be at least 6 characters");
+e.preventDefault();
+return;
+}
+
+});
+
+</script>
+</body>
+</html>
+
+
+
+
+

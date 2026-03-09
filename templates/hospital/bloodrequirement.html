@@ -1,0 +1,257 @@
+{#{% extends 'hospital/Hospital_home.html' %}#}
+{#{% block body %}#}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Registration Form</title>#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{# #}
+{#</head>#}
+{#<body>#}
+{#    <h2 class="mb-4">Blood requirement</h2>#}
+{#    <form action="/myapp/newblood_requirement_post/" method="post">#}
+{#        {% csrf_token %}#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="name" class="col-sm-4 ">Unit</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" name="unit" class="form-control" id="name" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="text" class="col-sm-4 ">Blood group</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" name="blood_group" class="form-control" id="Blood group"  required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="text" class="col-sm-4 ">Patient name</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" name="patient_name" class="form-control" id="Patient Name"  required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="text" class="col-sm-4 ">Disease</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" name="disease" class="form-control" id="Disease"  required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="text" class="col-sm-4 ">Bystander name</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" name="bystander_name" class="form-control" id="Bystander name"  required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#       <div class="row mb-3">#}
+{#        <label for="text" class="col-sm-4 "> place</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" name="place" class="form-control" id="Place"  required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="text" class="col-sm-4 ">Pincode</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" name="pincode" class="form-control" id="Pincode"  required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <div class="offset-sm-4 col-sm-8">#}
+{#          <button type="submit" class="btn btn-primary">Add</button>#}
+{#        </div>#}
+{#      </div>#}
+{#    </form>#}
+{#  </div>#}
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+
+{% extends 'hospital/Hospital_home.html' %}
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blood Requirement</title>
+
+<style>
+.error{
+color:red;
+font-size:14px;
+}
+</style>
+
+</head>
+<body>
+
+<h2 class="mb-4">Blood Requirement</h2>
+
+<form action="/myapp/newblood_requirement_post/" method="post" onsubmit="return validateForm()">
+{% csrf_token %}
+
+<div class="row mb-3">
+<label class="col-sm-4">Unit</label>
+<div class="col-sm-8">
+<input type="number" name="unit" id="unit" class="form-control" required>
+<div id="unit_error" class="error"></div>
+</div>
+</div>
+
+<div class="row mb-3">
+<label class="col-sm-4">Blood Group</label>
+<div class="col-sm-8">
+<select name="blood_group" id="blood_group" class="form-control" required>
+<option value="">Select Blood Group</option>
+<option value="A+">A+</option>
+<option value="A-">A-</option>
+<option value="B+">B+</option>
+<option value="B-">B-</option>
+<option value="AB+">AB+</option>
+<option value="AB-">AB-</option>
+<option value="O+">O+</option>
+<option value="O-">O-</option>
+</select>
+<div id="blood_error" class="error"></div>
+</div>
+</div>
+
+<div class="row mb-3">
+<label class="col-sm-4">Patient Name</label>
+<div class="col-sm-8">
+<input type="text" name="patient_name" id="patient_name" class="form-control" required>
+<div id="patient_error" class="error"></div>
+</div>
+</div>
+
+<div class="row mb-3">
+<label class="col-sm-4">Disease</label>
+<div class="col-sm-8">
+<input type="text" name="disease" id="disease" class="form-control" required>
+<div id="disease_error" class="error"></div>
+</div>
+</div>
+
+<div class="row mb-3">
+<label class="col-sm-4">Bystander Name</label>
+<div class="col-sm-8">
+<input type="text" name="bystander_name" id="bystander_name" class="form-control" required>
+<div id="bystander_error" class="error"></div>
+</div>
+</div>
+
+<div class="row mb-3">
+<label class="col-sm-4">Bystander contact:No</label>
+<div class="col-sm-8">
+<input type="text" name="bystander_name" id="bystander_name" class="form-control" required>
+<div id="bystander_error" class="error"></div>
+</div>
+</div>
+
+<div class="row mb-3">
+<label class="col-sm-4">Place</label>
+<div class="col-sm-8">
+<input type="text" name="place" id="place" class="form-control" required>
+<div id="place_error" class="error"></div>
+</div>
+</div>
+
+<div class="row mb-3">
+<label class="col-sm-4">Pincode</label>
+<div class="col-sm-8">
+<input type="text" name="pincode" id="pincode" class="form-control" required>
+<div id="pincode_error" class="error"></div>
+</div>
+</div>
+
+<div class="row mb-3">
+<div class="offset-sm-4 col-sm-8">
+<button type="submit" class="btn btn-primary">Add</button>
+</div>
+</div>
+
+</form>
+
+<script>
+
+function validateForm(){
+
+var unit=document.getElementById("unit").value;
+var blood=document.getElementById("blood_group").value;
+var patient=document.getElementById("patient_name").value;
+var disease=document.getElementById("disease").value;
+var bystander=document.getElementById("bystander_name").value;
+var place=document.getElementById("place").value;
+var pincode=document.getElementById("pincode").value;
+
+var namePattern=/^[A-Za-z\s]+$/;
+var pinPattern=/^[0-9]{6}$/;
+
+document.getElementById("unit_error").innerHTML="";
+document.getElementById("blood_error").innerHTML="";
+document.getElementById("patient_error").innerHTML="";
+document.getElementById("disease_error").innerHTML="";
+document.getElementById("bystander_error").innerHTML="";
+document.getElementById("place_error").innerHTML="";
+document.getElementById("pincode_error").innerHTML="";
+
+if(unit<=0){
+document.getElementById("unit_error").innerHTML="Enter valid blood unit.";
+return false;
+}
+
+if(blood==""){
+document.getElementById("blood_error").innerHTML="Select blood group.";
+return false;
+}
+
+if(!namePattern.test(patient)){
+document.getElementById("patient_error").innerHTML="Patient name must contain only letters.";
+return false;
+}
+
+if(!namePattern.test(disease)){
+document.getElementById("disease_error").innerHTML="Disease should contain letters only.";
+return false;
+}
+
+if(!namePattern.test(bystander)){
+document.getElementById("bystander_error").innerHTML="Bystander name must contain only letters.";
+return false;
+}
+
+if(!namePattern.test(place)){
+document.getElementById("place_error").innerHTML="Place must contain only letters.";
+return false;
+}
+
+if(!pinPattern.test(pincode)){
+document.getElementById("pincode_error").innerHTML="Pincode must be exactly 6 digits.";
+return false;
+}
+
+return true;
+
+}
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+{% endblock %}

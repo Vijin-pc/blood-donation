@@ -1,0 +1,780 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Login Page</title>#}
+{#    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">#}
+{##}
+{#</head>#}
+{#<body>#}
+{#    <div class="container">#}
+{#        <div class="row justify-content-center">#}
+{#            <div class="col-md-6">#}
+{#                <h2 class="text-center">Login</h2>#}
+{#                <form action="/myapp/login_post/" method="post">#}
+{#                    {% csrf_token %}#}
+{#                    <div class="form-group">#}
+{#                        <label for="username">Username</label>#}
+{#                        <input type="text" class="form-control" name="username" id="username" placeholder="Enter your username" required>#}
+{#                    </div>#}
+{#                    <div class="form-group">#}
+{#                        <label for="password">Password</label>#}
+{#                        <input type="password" class="form-control" name="password" id="password" placeholder="Enter your password" required>#}
+{#                    </div>#}
+{#                    <button type="submit" class="btn btn-primary btn-block">Login</button>#}
+{#                </form>#}
+{#                <div class="text-center mt-3">#}
+{#                    <a href="#">Forgot Password?</a>#}
+{#                </div>#}
+{#                <div class="text-center mt-3">#}
+{#                    <a href="/myapp/hospitalsignup_get/">SignUp</a>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>#}
+{#    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>#}
+{#    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            background: #0a0005;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Animated background */
+        .bg-scene {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            perspective: 800px;
+        }
+
+        .bg-gradient {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 20% 50%, #3d0015 0%, transparent 60%),
+                        radial-gradient(ellipse at 80% 20%, #1a000a 0%, transparent 50%),
+                        radial-gradient(ellipse at 60% 80%, #2d000f 0%, transparent 50%),
+                        #050002;
+        }
+
+        /* Floating blood drop shapes */
+        .drop {
+            position: absolute;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            background: radial-gradient(circle at 35% 35%, rgba(255,80,80,0.35), rgba(180,0,30,0.15));
+            border: 1px solid rgba(220,50,50,0.2);
+            filter: blur(0.5px);
+            animation: floatDrop linear infinite;
+            transform-style: preserve-3d;
+        }
+
+        .drop:nth-child(1)  { width:60px;  height:80px;  left:10%; top:20%; animation-duration:14s; animation-delay:0s;   opacity:.7; }
+        .drop:nth-child(2)  { width:35px;  height:48px;  left:75%; top:10%; animation-duration:18s; animation-delay:-4s;  opacity:.5; }
+        .drop:nth-child(3)  { width:90px;  height:120px; left:85%; top:55%; animation-duration:22s; animation-delay:-8s;  opacity:.4; }
+        .drop:nth-child(4)  { width:25px;  height:33px;  left:40%; top:80%; animation-duration:16s; animation-delay:-2s;  opacity:.6; }
+        .drop:nth-child(5)  { width:50px;  height:67px;  left:5%;  top:65%; animation-duration:20s; animation-delay:-10s; opacity:.5; }
+        .drop:nth-child(6)  { width:40px;  height:53px;  left:55%; top:5%;  animation-duration:12s; animation-delay:-6s;  opacity:.6; }
+
+        @keyframes floatDrop {
+            0%   { transform: translateY(0)   rotateZ(0deg)   rotateY(0deg); }
+            25%  { transform: translateY(-30px) rotateZ(5deg)  rotateY(20deg); }
+            50%  { transform: translateY(-15px) rotateZ(-3deg) rotateY(-10deg); }
+            75%  { transform: translateY(-40px) rotateZ(8deg)  rotateY(30deg); }
+            100% { transform: translateY(0)   rotateZ(0deg)   rotateY(0deg); }
+        }
+
+        /* Particle grid lines */
+        .grid-lines {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(180,0,40,0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(180,0,40,0.06) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridShift 20s linear infinite;
+            transform: perspective(600px) rotateX(30deg) scaleY(1.5);
+            transform-origin: bottom;
+        }
+
+        @keyframes gridShift {
+            0%   { background-position: 0 0; }
+            100% { background-position: 60px 60px; }
+        }
+
+        /* Orb glows */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: orbPulse ease-in-out infinite;
+        }
+        .orb-1 { width:400px; height:400px; background:rgba(180,0,30,0.2);  left:-100px; top:-100px; animation-duration:8s; }
+        .orb-2 { width:300px; height:300px; background:rgba(220,20,60,0.15); right:-50px; bottom:-50px; animation-duration:11s; animation-delay:-3s; }
+        .orb-3 { width:200px; height:200px; background:rgba(255,50,80,0.1);  left:40%; top:50%; animation-duration:6s; animation-delay:-1s; }
+
+        @keyframes orbPulse {
+            0%, 100% { transform: scale(1); opacity:.8; }
+            50%       { transform: scale(1.15); opacity:1; }
+        }
+
+        /* Main card */
+        .container { position: relative; z-index: 10; }
+
+        .glass-card {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255,120,120,0.15);
+            border-radius: 24px;
+            padding: 52px 44px;
+            box-shadow:
+                0 8px 32px rgba(0,0,0,0.6),
+                0 0 0 1px rgba(255,255,255,0.05) inset,
+                0 1px 0 rgba(255,180,180,0.1) inset;
+            animation: cardEntrance 1s cubic-bezier(0.23,1,0.32,1) forwards;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+        }
+
+        @keyframes cardEntrance {
+            from { opacity:0; transform: translateY(40px) rotateX(8deg) scale(0.95); }
+            to   { opacity:1; transform: translateY(0)    rotateX(0deg)  scale(1); }
+        }
+
+        /* Logo / heartbeat */
+        .brand-area {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .heartbeat-icon {
+            display: inline-block;
+            margin-bottom: 14px;
+        }
+
+        .heartbeat-icon svg {
+            width: 56px;
+            height: 56px;
+            filter: drop-shadow(0 0 12px rgba(255,50,50,0.7));
+            animation: heartPulse 1.4s ease-in-out infinite;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1);    filter: drop-shadow(0 0 10px rgba(255,50,50,0.6)); }
+            14%       { transform: scale(1.15); filter: drop-shadow(0 0 20px rgba(255,50,50,0.9)); }
+            28%       { transform: scale(1);   }
+            42%       { transform: scale(1.1); filter: drop-shadow(0 0 16px rgba(255,50,50,0.8)); }
+            70%       { transform: scale(1); }
+        }
+
+        .brand-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 300;
+            color: #fff;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .brand-sub {
+            font-size: 0.62rem;
+            letter-spacing: 3px;
+            color: rgba(255,120,120,0.7);
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        /* Form elements */
+        h2.text-center {
+            color: rgba(255,255,255,0.85) !important;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            letter-spacing: 3px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+
+        .form-group label {
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,160,160,0.7);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            background: rgba(255,255,255,0.05) !important;
+            border: 1px solid rgba(255,100,100,0.2) !important;
+            border-radius: 10px !important;
+            color: #fff !important;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            padding: 12px 16px !important;
+            height: auto !important;
+            transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+        }
+
+        .form-control::placeholder { color: rgba(255,255,255,0.25) !important; }
+
+        .form-control:focus {
+            background: rgba(255,255,255,0.08) !important;
+            border-color: rgba(255,80,80,0.6) !important;
+            box-shadow: 0 0 0 3px rgba(220,20,60,0.15), 0 0 20px rgba(220,20,60,0.1) !important;
+            outline: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #c0002a, #8b0000) !important;
+            border: none !important;
+            border-radius: 10px !important;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 13px !important;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.3s;
+            box-shadow: 0 4px 20px rgba(180,0,30,0.5);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(220,0,40,0.6) !important;
+        }
+
+        .btn-primary:hover::before { opacity: 1; }
+        .btn-primary:active { transform: translateY(0); }
+
+        /* Ripple on button click */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: scale(0);
+            animation: rippleAnim 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes rippleAnim {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        a {
+            color: rgba(255,120,120,0.8) !important;
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            transition: color 0.2s;
+        }
+        a:hover { color: #ff6060 !important; text-decoration: none !important; }
+
+        /* Divider */
+        .divider {
+            border-top: 1px solid rgba(255,100,100,0.12);
+            margin: 20px 0;
+        }
+
+        /* 3D tilt on mousemove */
+        .glass-card {
+            will-change: transform;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background scene -->
+    <div class="bg-scene">
+        <div class="bg-gradient"></div>
+        <div class="grid-lines"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="drop"></div>
+        <div class="drop"></div>
+        <div class="drop"></div>
+        <div class="drop"></div>
+        <div class="drop"></div>
+        <div class="drop"></div>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="glass-card" id="glassCard">
+
+
+
+
+                    <!-- Brand -->
+                    <div class="brand-area">
+                        <div class="heartbeat-icon">
+                            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Heart -->
+                                <path d="M50 80 C50 80 15 55 15 32 C15 21 24 13 35 13 C42 13 48 17 50 22 C52 17 58 13 65 13 C76 13 85 21 85 32 C85 55 50 80 50 80Z"
+                                    fill="url(#hgrad)" stroke="rgba(255,80,80,0.6)" stroke-width="1"/>
+                                <!-- Pulse line -->
+                                <polyline points="20,48 30,48 36,35 42,62 48,42 54,55 60,48 80,48"
+                                    stroke="rgba(255,255,255,0.9)" stroke-width="2.5" fill="none"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-dasharray="80" stroke-dashoffset="80">
+                                    <animate attributeName="stroke-dashoffset" values="80;0;0;80" dur="1.4s" repeatCount="indefinite" keyTimes="0;0.4;0.7;1"/>
+                                </polyline>
+                                <defs>
+                                    <linearGradient id="hgrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#ff3a3a"/>
+                                        <stop offset="100%" stop-color="#8b0000"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="brand-title">LifeShare</div>
+
+                      {% if messages %}
+<div id="message-container" style="position:fixed; top:20px; left:50%; transform:translateX(-50%); z-index:9999;">
+  {% for message in messages %}
+    <div class="django-message" style="
+        display:inline-block;
+        padding:10px 20px;
+        border-radius:8px;
+        text-align:center;
+        font-size:14px;
+        margin-bottom:10px;
+        animation: fadeOut 3s forwards;
+        color:
+        {% if message.tags == 'success' %}#155724{% else %}#721c24{% endif %};
+        background:
+        {% if message.tags == 'success' %}#d4edda{% else %}#f8d7da{% endif %};
+        border:1px solid
+        {% if message.tags == 'success' %}#c3e6cb{% else %}#f5c6cb{% endif %};
+    ">
+      {{ message }}
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<style>
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    setTimeout(function() {
+        let container = document.getElementById("message-container");
+        if(container){
+            container.remove();
+        }
+    }, 3000);
+});
+</script>
+
+
+                        <div class="brand-sub">Blood Donation Portal</div>
+                    </div>
+
+                    <h2 class="text-center">Sign In</h2>
+
+                    <form action="/myapp/login_post/" method="post">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" class="form-control" name="username" id="username" placeholder="Enter your username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" class="form-control" name="password" id="password" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Login</button>
+                    </form>
+
+                    <div class="divider"></div>
+
+                    <div class="text-center mt-2">
+                        <a href="/myapp/forgetpassword_get/">Forgot Password?</a>
+                    </div>
+                    <div class="text-center mt-2">
+                        <a href="/myapp/hospitalsignup_get/">Create an Account</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+        // 3D tilt effect on mouse move
+        const card = document.getElementById('glassCard');
+        document.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const dx = (e.clientX - cx) / (window.innerWidth / 2);
+            const dy = (e.clientY - cy) / (window.innerHeight / 2);
+            const rotX = -dy * 8;
+            const rotY = dx * 8;
+            card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.01)`;
+        });
+
+        document.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(900px) rotateX(0) rotateY(0) scale(1)';
+            card.style.transition = 'transform 0.6s ease';
+        });
+
+        // Ripple on button
+        document.getElementById('loginBtn').addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+            const size = Math.max(this.clientWidth, this.clientHeight);
+            const rect = this.getBoundingClientRect();
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+            ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+            this.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 700);
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#<meta charset="UTF-8">#}
+{#<meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#<title>LifeShare — Blood Donation Portal</title>#}
+{#<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;700&family=DM+Sans:wght@300;400;500&family=Space+Mono&display=swap" rel="stylesheet">#}
+{#<style>#}
+{#:root {#}
+{#  --crimson: #c1121f;#}
+{#  --rose: #ff6b8a;#}
+{#  --sky: #a8d8ea;#}
+{#  --teal: #3d9db3;#}
+{#  --gold: #d4a853;#}
+{#  --gold-light: #f0c878;#}
+{#  --white: #f8f6f4;#}
+{#}#}
+{#*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }#}
+{#html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'DM Sans', sans-serif; background: #050810; color: var(--white); }#}
+{##bgCanvas { position: fixed; inset: 0; z-index: 0; }#}
+{#.atmo-layer { position: fixed; inset: 0; z-index: 1; pointer-events: none; }#}
+{#.vignette { background: radial-gradient(ellipse at center, transparent 30%, rgba(5,8,16,0.5) 70%, rgba(5,8,16,0.92) 100%); }#}
+{#.color-wash { background: radial-gradient(ellipse at 15% 40%, rgba(193,18,31,0.12) 0%, transparent 55%), radial-gradient(ellipse at 85% 25%, rgba(61,157,179,0.1) 0%, transparent 50%), radial-gradient(ellipse at 50% 85%, rgba(107,76,140,0.08) 0%, transparent 45%); animation: colorWash 12s ease-in-out infinite alternate; }#}
+{#@keyframes colorWash { 0% { opacity:.7; } 100% { opacity:1; } }#}
+{#.scanline { position: fixed; top: -2px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(168,216,234,0.35), rgba(212,168,83,0.25), transparent); z-index: 2; animation: scanDown 9s linear infinite; pointer-events: none; }#}
+{#@keyframes scanDown { 0% { top:-2px; opacity:0; } 5% { opacity:1; } 95% { opacity:1; } 100% { top:100vh; opacity:0; } }#}
+{#.ecg-container { position: fixed; bottom: 14%; left: 0; right: 0; height: 70px; z-index: 2; overflow: hidden; pointer-events: none; }#}
+{#.ecg-svg { width: 200%; height: 100%; animation: ecgScroll 4s linear infinite; }#}
+{#@keyframes ecgScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }#}
+{#.scene { position: relative; z-index: 10; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }#}
+{#.card-wrap { perspective: 1200px; width: 100%; max-width: 460px; }#}
+{#.glass-card { background: rgba(15,8,20,0.55); backdrop-filter: blur(32px) saturate(200%) brightness(1.1); -webkit-backdrop-filter: blur(32px) saturate(200%) brightness(1.1); border: 1px solid rgba(168,216,234,0.15); border-radius: 28px; padding: 52px 48px 44px; position: relative; overflow: hidden; box-shadow: 0 2px 0 rgba(168,216,234,0.2) inset, 0 -1px 0 rgba(212,168,83,0.1) inset, 0 40px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.04), 0 0 120px rgba(61,157,179,0.06), 0 0 60px rgba(193,18,31,0.08); transform: translateY(40px) rotateX(6deg) scale(0.96); opacity: 0; animation: cardIn 1.2s cubic-bezier(0.22,1,0.36,1) 0.3s forwards; will-change: transform; }#}
+{#@keyframes cardIn { to { transform: translateY(0) rotateX(0deg) scale(1); opacity: 1; } }#}
+{#.card-shine { position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.04) 50%, transparent 60%); animation: cardShine 6s ease-in-out infinite 2s; pointer-events: none; }#}
+{#@keyframes cardShine { 0%,70%,100% { left:-100%; } 40% { left:150%; } }#}
+{#.card-accent { position: absolute; top: 0; left: 20%; right: 20%; height: 2px; background: linear-gradient(90deg, transparent, #3d9db3 20%, #ff6b8a 50%, #d4a853 80%, transparent); border-radius: 0 0 4px 4px; animation: accentGlow 3s ease-in-out infinite alternate; }#}
+{#@keyframes accentGlow { from { opacity:.6; } to { opacity:1; filter:blur(1px); } }#}
+{#.brand { text-align: center; margin-bottom: 38px; opacity: 0; animation: fadeUp 0.8s ease 0.8s forwards; }#}
+{#.logo-ring { display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(61,157,179,0.15), rgba(193,18,31,0.1)); border: 1px solid rgba(168,216,234,0.2); box-shadow: 0 0 0 8px rgba(61,157,179,0.05), 0 0 30px rgba(193,18,31,0.2), inset 0 1px 0 rgba(168,216,234,0.2); margin-bottom: 18px; position: relative; animation: logoPulse 2.8s ease-in-out infinite; }#}
+{#@keyframes logoPulse { 0%,100% { box-shadow: 0 0 0 8px rgba(61,157,179,0.05), 0 0 30px rgba(193,18,31,0.2), inset 0 1px 0 rgba(168,216,234,0.2); } 50% { box-shadow: 0 0 0 14px rgba(61,157,179,0.08), 0 0 50px rgba(193,18,31,0.35), inset 0 1px 0 rgba(168,216,234,0.3); } }#}
+{#.logo-ring svg { width: 36px; height: 36px; }#}
+{#.pulse-ring { position: absolute; inset: -8px; border-radius: 50%; border: 1px solid rgba(193,18,31,0.3); animation: pulseRingOut 2.8s ease-out infinite; }#}
+{#.pulse-ring:nth-child(2) { inset: -16px; animation-delay: 0.5s; border-color: rgba(61,157,179,0.2); }#}
+{#@keyframes pulseRingOut { 0% { opacity:1; transform:scale(1); } 100% { opacity:0; transform:scale(1.5); } }#}
+{#.brand-name { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 2.1rem; letter-spacing: 6px; text-transform: uppercase; background: linear-gradient(135deg, #f8f6f4 0%, #a8d8ea 40%, #f0c878 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: block; line-height: 1; }#}
+{#.brand-sub { display: block; font-size: 0.6rem; letter-spacing: 4px; text-transform: uppercase; color: rgba(168,216,234,0.55); margin-top: 8px; font-family: 'Space Mono', monospace; }#}
+{#.card-heading { text-align: center; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s ease 1s forwards; }#}
+{#.card-heading h2 { font-family: 'Playfair Display', serif; font-weight: 300; font-size: 1rem; letter-spacing: 5px; text-transform: uppercase; color: rgba(248,246,244,0.6); }#}
+{#.heading-line { display: flex; align-items: center; gap: 12px; margin-top: 10px; justify-content: center; }#}
+{#.heading-line span { height: 1px; width: 50px; background: linear-gradient(90deg, transparent, rgba(212,168,83,0.4)); }#}
+{#.heading-line span:last-child { background: linear-gradient(90deg, rgba(212,168,83,0.4), transparent); }#}
+{#.heading-dot { width: 5px; height: 5px; border-radius: 50%; background: #d4a853; box-shadow: 0 0 8px #d4a853; animation: dotPulse 2s ease-in-out infinite; }#}
+{#@keyframes dotPulse { 0%,100% { transform:scale(1); opacity:.8; } 50% { transform:scale(1.5); opacity:1; } }#}
+{#.form-body { opacity: 0; animation: fadeUp 0.8s ease 1.2s forwards; }#}
+{#.field-group { margin-bottom: 22px; position: relative; }#}
+{#.field-label { display: block; font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(168,216,234,0.5); margin-bottom: 10px; font-family: 'Space Mono', monospace; transition: color 0.3s; }#}
+{#.field-group:focus-within .field-label { color: rgba(168,216,234,0.85); }#}
+{#.field-wrap { position: relative; }#}
+{#.field-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: rgba(168,216,234,0.4); transition: color 0.3s; pointer-events: none; }#}
+{#.field-group:focus-within .field-icon { color: rgba(168,216,234,0.8); }#}
+{#.field-input { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(168,216,234,0.12); border-radius: 14px; color: #f8f6f4; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; padding: 14px 18px 14px 46px; outline: none; transition: all 0.35s cubic-bezier(0.4,0,0.2,1); -webkit-appearance: none; }#}
+{#.field-input::placeholder { color: rgba(248,246,244,0.2); }#}
+{#.field-input:focus { background: rgba(61,157,179,0.06); border-color: rgba(61,157,179,0.5); box-shadow: 0 0 0 4px rgba(61,157,179,0.08), 0 0 24px rgba(61,157,179,0.12), inset 0 1px 0 rgba(168,216,234,0.1); }#}
+{#.field-glow { position: absolute; bottom: -1px; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, transparent, #3d9db3, transparent); border-radius: 4px; opacity: 0; transform: scaleX(0); transition: opacity 0.3s, transform 0.3s; }#}
+{#.field-input:focus ~ .field-glow { opacity: 1; transform: scaleX(1); }#}
+{#.btn-login { width: 100%; background: linear-gradient(135deg, #c1121f 0%, #7b1e2e 50%, #1a6a7a 100%); border: none; border-radius: 14px; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 0.72rem; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; padding: 16px 24px; cursor: pointer; position: relative; overflow: hidden; margin-top: 8px; transition: transform 0.2s ease, box-shadow 0.3s ease; box-shadow: 0 4px 24px rgba(193,18,31,0.35), 0 0 0 1px rgba(168,216,234,0.1); }#}
+{#.btn-login::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent 60%); border-radius: inherit; }#}
+{#.btn-login::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, transparent 40%, rgba(61,157,179,0.2)); border-radius: inherit; opacity: 0; transition: opacity 0.3s; }#}
+{#.btn-login:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(193,18,31,0.5), 0 0 60px rgba(61,157,179,0.15), 0 0 0 1px rgba(168,216,234,0.2); }#}
+{#.btn-login:hover::after { opacity: 1; }#}
+{#.btn-login:active { transform: translateY(0) scale(0.99); }#}
+{#.btn-hb-glow { position: absolute; inset: 0; border-radius: inherit; animation: btnHbGlow 2.8s ease-in-out infinite; }#}
+{#@keyframes btnHbGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(193,18,31,0.5); } 20% { box-shadow: 0 0 0 6px rgba(193,18,31,0); } 40% { box-shadow: 0 0 0 0 rgba(193,18,31,0.4); } 55% { box-shadow: 0 0 0 4px rgba(193,18,31,0); } }#}
+{#.btn-text { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 10px; }#}
+{#.btn-icon { width: 16px; height: 16px; }#}
+{#.ripple { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(168,216,234,0.4), rgba(193,18,31,0.2)); transform: scale(0); animation: rippleAnim 0.7s ease-out forwards; pointer-events: none; z-index: 3; }#}
+{#@keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }#}
+{#.hb-burst { position: fixed; inset: 0; z-index: 100; pointer-events: none; display: flex; align-items: center; justify-content: center; opacity: 0; }#}
+{#.hb-burst.active { animation: hbBurstAnim 0.9s ease-out forwards; }#}
+{#@keyframes hbBurstAnim { 0% { opacity:0; } 15% { opacity:1; } 100% { opacity:0; } }#}
+{#.hb-burst-ring { position: absolute; width: 60px; height: 60px; border: 2px solid rgba(193,18,31,0.8); border-radius: 50%; animation: burstRing 0.9s ease-out forwards; }#}
+{#.hb-burst-ring:nth-child(2) { animation-delay: 0.12s; border-color: rgba(61,157,179,0.6); }#}
+{#.hb-burst-ring:nth-child(3) { animation-delay: 0.24s; border-color: rgba(212,168,83,0.4); }#}
+{#@keyframes burstRing { 0% { transform:scale(1); opacity:1; } 100% { transform:scale(8); opacity:0; } }#}
+{#.card-footer-links { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; opacity: 0; animation: fadeUp 0.8s ease 1.4s forwards; }#}
+{#.divider-thin { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, rgba(168,216,234,0.1), rgba(212,168,83,0.1), transparent); margin-bottom: 4px; }#}
+{#.link-pill { display: inline-flex; align-items: center; color: rgba(168,216,234,0.55); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; font-family: 'Space Mono', monospace; padding: 4px 12px; border-radius: 20px; border: 1px solid transparent; transition: all 0.3s; }#}
+{#.link-pill:hover { color: #a8d8ea; border-color: rgba(168,216,234,0.15); text-shadow: 0 0 20px rgba(168,216,234,0.4); background: rgba(168,216,234,0.04); }#}
+{#.link-pill.signup { color: rgba(212,168,83,0.6); }#}
+{#.link-pill.signup:hover { color: #f0c878; border-color: rgba(212,168,83,0.15); text-shadow: 0 0 20px rgba(212,168,83,0.4); background: rgba(212,168,83,0.04); }#}
+{#.stats-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; display: flex; justify-content: center; gap: 48px; padding: 14px 24px; background: rgba(5,8,16,0.75); backdrop-filter: blur(12px); border-top: 1px solid rgba(168,216,234,0.07); opacity: 0; animation: fadeUp 0.8s ease 1.8s forwards; }#}
+{#.stat-val { display: block; font-family: 'Space Mono', monospace; font-size: 0.85rem; color: #f0c878; letter-spacing: 1px; text-align: center; }#}
+{#.stat-lbl { display: block; font-size: 0.52rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(168,216,234,0.35); margin-top: 2px; text-align: center; }#}
+{#.corner-badge { position: fixed; top: 24px; right: 24px; z-index: 10; display: flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid rgba(193,18,31,0.2); border-radius: 20px; background: rgba(5,8,16,0.6); backdrop-filter: blur(12px); opacity: 0; animation: fadeIn 1s ease 2s forwards; }#}
+{#.live-dot { width: 7px; height: 7px; border-radius: 50%; background: #c1121f; box-shadow: 0 0 8px rgba(193,18,31,0.8); animation: liveBlink 1.4s ease-in-out infinite; }#}
+{#@keyframes liveBlink { 0%,100% { opacity:1; } 50% { opacity:.3; } }#}
+{#.live-text { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(193,18,31,0.8); }#}
+{#@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }#}
+{#@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }#}
+{#</style>#}
+{#</head>#}
+{#<body>#}
+{#<canvas id="bgCanvas"></canvas>#}
+{#<div class="atmo-layer vignette"></div>#}
+{#<div class="atmo-layer color-wash"></div>#}
+{#<div class="scanline"></div>#}
+{#<div class="ecg-container">#}
+{#  <svg class="ecg-svg" viewBox="0 0 1200 70" preserveAspectRatio="none">#}
+{#    <defs>#}
+{#      <linearGradient id="ecgGrad" x1="0" y1="0" x2="1" y2="0">#}
+{#        <stop offset="0%" stop-color="rgba(61,157,179,0)"/>#}
+{#        <stop offset="20%" stop-color="rgba(61,157,179,0.4)"/>#}
+{#        <stop offset="45%" stop-color="rgba(193,18,31,0.7)"/>#}
+{#        <stop offset="55%" stop-color="rgba(212,168,83,0.5)"/>#}
+{#        <stop offset="80%" stop-color="rgba(61,157,179,0.3)"/>#}
+{#        <stop offset="100%" stop-color="rgba(61,157,179,0)"/>#}
+{#      </linearGradient>#}
+{#      <filter id="ecgGlow"><feGaussianBlur stdDeviation="1.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>#}
+{#    </defs>#}
+{#    <polyline filter="url(#ecgGlow)" stroke="url(#ecgGrad)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"#}
+{#      points="0,35 60,35 80,35 85,35 90,33 95,30 100,8 105,52 110,24 115,35 130,35 190,35 210,35 215,35 220,33 225,30 230,8 235,52 240,24 245,35 260,35 320,35 340,35 345,35 350,33 355,30 360,8 365,52 370,24 375,35 390,35 450,35 470,35 475,35 480,33 485,30 490,8 495,52 500,24 505,35 520,35 580,35 600,35 605,35 610,33 615,30 620,8 625,52 630,24 635,35 650,35 710,35 730,35 735,35 740,33 745,30 750,8 755,52 760,24 765,35 780,35 840,35 860,35 865,35 870,33 875,30 880,8 885,52 890,24 895,35 910,35 970,35 990,35 995,35 1000,33 1005,30 1010,8 1015,52 1020,24 1025,35 1040,35 1100,35 1120,35 1125,35 1130,33 1135,30 1140,8 1145,52 1150,24 1155,35 1200,35"/>#}
+{#  </svg>#}
+{#</div>#}
+{#<div class="hb-burst" id="hbBurst">#}
+{#  <div class="hb-burst-ring"></div>#}
+{#  <div class="hb-burst-ring"></div>#}
+{#  <div class="hb-burst-ring"></div>#}
+{#</div>#}
+{#<div class="corner-badge">#}
+{#  <div class="live-dot"></div>#}
+{#  <span class="live-text">Live Donor Feed</span>#}
+{#</div>#}
+{#<div class="scene">#}
+{#  <div class="card-wrap">#}
+{#    <div class="glass-card" id="glassCard">#}
+{#      <div class="card-shine"></div>#}
+{#      <div class="card-accent"></div>#}
+{#      <div class="brand">#}
+{#        <div class="logo-ring">#}
+{#          <div class="pulse-ring"></div>#}
+{#          <div class="pulse-ring"></div>#}
+{#          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">#}
+{#            <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff6b8a"/><stop offset="50%" stop-color="#c1121f"/><stop offset="100%" stop-color="#3d9db3"/></linearGradient></defs>#}
+{#            <path d="M20 33 C20 33 5 22 5 13 C5 8.5 8.7 5 13 5 C16 5 18.5 6.8 20 9 C21.5 6.8 24 5 27 5 C31.3 5 35 8.5 35 13 C35 22 20 33 20 33Z" fill="url(#hg)" stroke="rgba(255,107,138,0.4)" stroke-width="0.5"/>#}
+{#            <polyline points="8,19 12,19 14.5,13 17,24 19.5,16 22,21 24.5,19 32,19" stroke="rgba(255,255,255,0.95)" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="35" stroke-dashoffset="35">#}
+{#              <animate attributeName="stroke-dashoffset" values="35;0;0;35" dur="2.8s" repeatCount="indefinite" keyTimes="0;0.35;0.7;1"/>#}
+{#            </polyline>#}
+{#          </svg>#}
+{#        </div>#}
+{#        <span class="brand-name">LifeShare</span>#}
+{#        <span class="brand-sub">Blood Donation Network</span>#}
+{#      </div>#}
+{#      <div class="card-heading">#}
+{#        <h2>Welcome Back</h2>#}
+{#        <div class="heading-line"><span></span><div class="heading-dot"></div><span></span></div>#}
+{#      </div>#}
+{#      <div class="form-body">#}
+{#        <form id="loginForm">#}
+{#          <div class="field-group">#}
+{#            <label class="field-label" for="username">Username</label>#}
+{#            <div class="field-wrap">#}
+{#              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>#}
+{#              <input class="field-input" type="text" id="username" name="username" placeholder="Enter your username" autocomplete="username">#}
+{#              <div class="field-glow"></div>#}
+{#            </div>#}
+{#          </div>#}
+{#          <div class="field-group">#}
+{#            <label class="field-label" for="password">Password</label>#}
+{#            <div class="field-wrap">#}
+{#              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>#}
+{#              <input class="field-input" type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password">#}
+{#              <div class="field-glow"></div>#}
+{#            </div>#}
+{#          </div>#}
+{#          <button type="submit" class="btn-login" id="loginBtn">#}
+{#            <div class="btn-hb-glow"></div>#}
+{#            <span class="btn-text">#}
+{#              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21C12 21 3.5 15 3.5 9a5 5 0 0 1 8.5-3.5A5 5 0 0 1 20.5 9c0 6-8.5 12-8.5 12z"/></svg>#}
+{#              Sign In#}
+{#            </span>#}
+{#          </button>#}
+{#        </form>#}
+{#        <div class="card-footer-links">#}
+{#          <div class="divider-thin"></div>#}
+{#          <a href="#" class="link-pill">Forgot Password</a>#}
+{#          <a href="#" class="link-pill signup">Create Account &rarr;</a>#}
+{#        </div>#}
+{#      </div>#}
+{#    </div>#}
+{#  </div>#}
+{#</div>#}
+{#<div class="stats-bar">#}
+{#  <div><span class="stat-val" id="donorCount">48,291</span><span class="stat-lbl">Active Donors</span></div>#}
+{#  <div><span class="stat-val">1,247</span><span class="stat-lbl">Lives Saved Today</span></div>#}
+{#  <div><span class="stat-val" id="unitCount">3,840</span><span class="stat-lbl">Units Available</span></div>#}
+{#</div>#}
+{#<script>#}
+{#const canvas = document.getElementById('bgCanvas');#}
+{#const ctx = canvas.getContext('2d');#}
+{#let W,H,cx,cy;#}
+{#function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; cx=W/2; cy=H/2; }#}
+{#resize(); window.addEventListener('resize',resize);#}
+{#function rnd(a,b){return a+Math.random()*(b-a);}#}
+{#const PAL=[[193,18,31],[139,0,0],[220,80,90],[61,157,179],[107,76,140],[212,168,83]];#}
+{#const CELLS=Array.from({length:26},()=>{#}
+{#  const c=PAL[Math.floor(Math.random()*4)];#}
+{#  return{x:rnd(-200,1600),y:rnd(-150,1000),z:rnd(0.2,1),rx:rnd(18,46),ry:rnd(11,30),rot:Math.random()*Math.PI*2,rotV:rnd(-0.003,0.003),vx:rnd(-0.22,0.22),vy:rnd(-0.14,0.14),vz:rnd(-0.001,0.001),r:c[0],g:c[1],b:c[2]};#}
+{#});#}
+{#const PARTS=Array.from({length:100},()=>{#}
+{#  const c=PAL[Math.floor(Math.random()*PAL.length)];#}
+{#  return{x:rnd(-200,1800),y:rnd(-100,1100),z:rnd(0.1,1),sz:rnd(0.8,2.8),vx:rnd(-0.3,0.3),vy:rnd(-0.2,0.2),r:c[0],g:c[1],b:c[2],base:rnd(0.15,0.65),pulse:Math.random()*Math.PI*2,pulseV:rnd(0.012,0.035)};#}
+{#});#}
+{#const BEAMS=Array.from({length:5},(_, i)=>{#}
+{#  const c=PAL[i%PAL.length];#}
+{#  return{xF:Math.random(),ang:rnd(-0.25,0.25),w:rnd(80,220),al:rnd(0.012,0.04),t:Math.random()*Math.PI*2,tV:rnd(0.003,0.01),r:c[0],g:c[1],b:c[2]};#}
+{#{);#}
+{#let wT=0;#}
+{#function proj(x,y,z){const s=0.45+z*0.65;return{px:cx+(x-cx)*s,py:cy+(y-cy)*s*0.82,s};}#}
+{#function drawCell(c){#}
+{#  const{px,py,s}=proj(c.x,c.y,c.z);#}
+{#  const rx=c.rx*s,ry=c.ry*s*0.52,al=0.12+c.z*0.45;#}
+{#  ctx.save();ctx.translate(px,py);ctx.rotate(c.rot);#}
+{#  let og=ctx.createRadialGradient(0,0,rx*0.5,0,0,rx*1.8);#}
+{#  og.addColorStop(0,`rgba(${c.r},${c.g},${c.b},0)`);og.addColorStop(1,`rgba(${c.r},${c.g},${c.b},${al*0.25})`);#}
+{#  ctx.beginPath();ctx.ellipse(0,0,rx*1.8,ry*1.8,0,0,Math.PI*2);ctx.fillStyle=og;ctx.fill();#}
+{#  let bg=ctx.createRadialGradient(-rx*0.22,-ry*0.18,rx*0.04,0,0,rx);#}
+{#  bg.addColorStop(0,`rgba(${Math.min(255,c.r+70)},${Math.min(255,c.g+35)},${Math.min(255,c.b+25)},${al*0.95})`);#}
+{#  bg.addColorStop(0.42,`rgba(${c.r},${c.g},${c.b},${al*0.72})`);#}
+{#  bg.addColorStop(1,`rgba(${Math.max(0,c.r-40)},${c.g},${c.b},0)`);#}
+{#  ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.fillStyle=bg;ctx.fill();#}
+{#  let dip=ctx.createRadialGradient(0,0,0,0,0,rx*0.42);#}
+{#  dip.addColorStop(0,`rgba(${Math.max(0,c.r-70)},0,0,${al*0.55})`);dip.addColorStop(1,`rgba(${c.r},${c.g},${c.b},0)`);#}
+{#  ctx.beginPath();ctx.ellipse(0,0,rx*0.42,ry*0.42,0,0,Math.PI*2);ctx.fillStyle=dip;ctx.fill();#}
+{#  ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);#}
+{#  ctx.strokeStyle=`rgba(${Math.min(255,c.r+100)},${Math.min(255,c.g+60)},${Math.min(255,c.b+60)},${al*0.45})`;ctx.lineWidth=0.75*s;ctx.stroke();#}
+{#  ctx.restore();#}
+{#}#}
+{#function drawBeam(b){#}
+{#  b.t+=b.tV;const ang=b.ang+Math.sin(b.t)*0.06;const len=H*1.6;const x0=b.xF*W;#}
+{#  const al=b.al*(0.7+0.3*Math.cos(b.t*0.7));#}
+{#  const g=ctx.createLinearGradient(x0,0,x0+Math.sin(ang)*len,Math.cos(ang)*len);#}
+{#  g.addColorStop(0,`rgba(${b.r},${b.g},${b.b},${al})`);g.addColorStop(0.5,`rgba(${b.r},${b.g},${b.b},${al*0.5})`);g.addColorStop(1,`rgba(${b.r},${b.g},${b.b},0)`);#}
+{#  const hw=b.w/2;ctx.save();ctx.beginPath();ctx.moveTo(x0-hw,0);ctx.lineTo(x0+hw,0);ctx.lineTo(x0+hw+Math.sin(ang)*len,Math.cos(ang)*len);ctx.lineTo(x0-hw+Math.sin(ang)*len,Math.cos(ang)*len);ctx.closePath();ctx.fillStyle=g;ctx.fill();ctx.restore();#}
+{#}#}
+{#function drawWave(){#}
+{#  [{col:[193,18,31],off:0,amp:55,freq:3},{col:[61,157,179],off:1.3,amp:35,freq:5},{col:[107,76,140],off:2.4,amp:25,freq:4}].forEach(w=>{#}
+{#    ctx.save();ctx.globalAlpha=0.025;ctx.beginPath();ctx.moveTo(0,H*0.52);#}
+{#    for(let x=0;x<=W;x+=5){const y=H*0.52+Math.sin((x/W)*Math.PI*w.freq+wT+w.off)*w.amp+Math.sin((x/W)*Math.PI*(w.freq+2)+wT*1.4+w.off*0.7)*(w.amp*0.5);ctx.lineTo(x,y);}#}
+{#    ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fillStyle=`rgb(${w.col[0]},${w.col[1]},${w.col[2]})`;ctx.fill();ctx.restore();#}
+{#  });#}
+{#}#}
+{#function animate(){#}
+{#  requestAnimationFrame(animate);#}
+{#  const bg=ctx.createRadialGradient(cx*0.7,cy*0.5,0,cx,cy,Math.max(W,H));#}
+{#  bg.addColorStop(0,'#0c0616');bg.addColorStop(0.5,'#060310');bg.addColorStop(1,'#030208');#}
+{#  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);#}
+{#  BEAMS.forEach(drawBeam);#}
+{#  wT+=0.007;drawWave();#}
+{#  PARTS.forEach(p=>{#}
+{#    p.x+=p.vx;p.y+=p.vy;p.pulse+=p.pulseV;#}
+{#    if(p.x<-60)p.x=W+60;if(p.x>W+60)p.x=-60;if(p.y<-60)p.y=H+60;if(p.y>H+60)p.y=-60;#}
+{#    const{px,py,s}=proj(p.x,p.y,p.z);const al=p.base*(0.65+0.35*Math.sin(p.pulse));const r=p.sz*s*3;#}
+{#    const g=ctx.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,`rgba(${p.r},${p.g},${p.b},${al})`);g.addColorStop(1,`rgba(${p.r},${p.g},${p.b},0)`);#}
+{#    ctx.beginPath();ctx.arc(px,py,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();#}
+{#  });#}
+{#  CELLS.sort((a,b)=>a.z-b.z);#}
+{#  CELLS.forEach(c=>{#}
+{#    c.x+=c.vx;c.y+=c.vy;c.z+=c.vz;c.rot+=c.rotV;#}
+{#    if(c.x<-250)c.x=W+250;if(c.x>W+250)c.x=-250;if(c.y<-200)c.y=H+200;if(c.y>H+200)c.y=-200;#}
+{#    if(c.z<0.15)c.vz=Math.abs(c.vz);if(c.z>1)c.vz=-Math.abs(c.vz);#}
+{#    drawCell(c);#}
+{#  });#}
+{#}#}
+{#animate();#}
+{#const card=document.getElementById('glassCard');#}
+{#document.addEventListener('mousemove',e=>{#}
+{#  const r=card.getBoundingClientRect();#}
+{#  const mx=e.clientX-(r.left+r.width/2),my=e.clientY-(r.top+r.height/2);#}
+{#  card.style.transition='transform 0.08s ease-out';#}
+{#  card.style.transform=`perspective(1000px) rotateX(${-(my/(r.height/2))*7}deg) rotateY(${(mx/(r.width/2))*7}deg) scale(1.015)`;#}
+{#});#}
+{#document.addEventListener('mouseleave',()=>{#}
+{#  card.style.transition='transform 0.7s cubic-bezier(0.23,1,0.32,1)';#}
+{#  card.style.transform='perspective(1000px) rotateX(0) rotateY(0) scale(1)';#}
+{#{);#}
+{#const loginBtn=document.getElementById('loginBtn');#}
+{#const hbBurst=document.getElementById('hbBurst');#}
+{#loginBtn.addEventListener('click',function(e){#}
+{#  e.preventDefault();#}
+{#  const ripple=document.createElement('span');ripple.classList.add('ripple');#}
+{#  const s=Math.max(this.clientWidth,this.clientHeight);const rr=this.getBoundingClientRect();#}
+{#  ripple.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-rr.left-s/2}px;top:${e.clientY-rr.top-s/2}px`;#}
+{#  this.appendChild(ripple);setTimeout(()=>ripple.remove(),700);#}
+{#  hbBurst.classList.remove('active');void hbBurst.offsetWidth;hbBurst.classList.add('active');#}
+{#  setTimeout(()=>hbBurst.classList.remove('active'),900);#}
+{#{);#}
+{#function countUp(el,target){let v=target-Math.ceil(target*0.015);const step=()=>{if(v<target){v++;el.textContent=v.toLocaleString();requestAnimationFrame(step);}else el.textContent=target.toLocaleString();};step();}#}
+{#setTimeout(()=>{countUp(document.getElementById('donorCount'),48291);countUp(document.getElementById('unitCount'),3840);},2200);#}
+{#</script>#}
+{#</body>#}
+{#</html>#}
